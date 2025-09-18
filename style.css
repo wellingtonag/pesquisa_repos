@@ -1,0 +1,171 @@
+/* ------------------- VARIÁVEIS DE TEMA (LIGHT MODE) ------------------- */
+:root {
+  --cor-primaria: #0366d6;
+  --cor-texto: #24292e;
+  --fundo-pagina: #f6f8fa;
+  --fundo-card: #ffffff;
+  --borda-card: #e1e4e8;
+  --borda-fina: #d1d5da;
+  --sombra: rgba(27, 31, 35, 0.04);
+}
+
+/* ------------------- VARIÁVEIS DE TEMA (DARK MODE) -------------------- */
+.dark-mode {
+  --cor-primaria: #58a6ff;
+  --cor-texto: #c9d1d9;
+  --fundo-pagina: #0d1117;
+  --fundo-card: #161b22;
+  --borda-card: #30363d;
+  --borda-fina: #21262d;
+  --sombra: rgba(13, 17, 23, 0.5);
+}
+
+/* ----------------------- ESTILOS GLOBAIS ------------------------ */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--fundo-pagina);
+  color: var(--cor-texto);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borda-fina);
+}
+
+#theme-toggle {
+    background-color: transparent;
+    border: 1px solid var(--borda-fina);
+    border-radius: 5px;
+    padding: 8px 12px;
+    color: var(--cor-texto);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#theme-toggle:hover {
+    background-color: var(--borda-fina);
+}
+
+.search-container {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.search-container input {
+  padding: 8px 12px;
+  border: 1px solid var(--borda-fina);
+  border-radius: 5px;
+  background-color: var(--fundo-card);
+  color: var(--cor-texto);
+  width: 250px;
+}
+.search-container button {
+  padding: 8px 12px;
+  background-color: var(--cor-primaria);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#user-title {
+  text-align: center;
+  color: var(--cor-texto);
+  font-size: 24px;
+  margin-top: 20px;
+}
+
+/* Estilos do Grid e responsividade */
+#repos-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+  border: 1px solid var(--borda-fina);
+  border-radius: 8px;
+}
+.repo-card {
+  background-color: var(--fundo-card);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px var(--sombra);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.repo-card h3 {
+  margin-top: 0;
+  color: var(--cor-primaria);
+}
+.repo-card p {
+  color: var(--cor-texto);
+}
+.repo-card a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+.repo-card a:hover {
+  text-decoration: underline;
+}
+
+/* Estilo para a descrição com reticências */
+.repo-description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+/* Estilo para a caixa de informação (tooltip) */
+.tooltip {
+    position: absolute;
+    background-color: var(--fundo-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--borda-fina);
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1000;
+    max-width: 300px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+@media (max-width: 600px) {
+  #repos-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 15px;
+}
+.pagination-container button {
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.pagination-container button:disabled {
+    background-color: var(--borda-fina);
+    cursor: not-allowed;
+}
+#pagination-info {
+    font-weight: bold;
+}

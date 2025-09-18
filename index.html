@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Repositórios no GitHub</title>
+</head>
+<body>
+  
+  <div class="header-container">
+    <div class="search-container">
+      <input type="text" id="username-input" placeholder="Digite o nome de usuário do GitHub">
+      <button id="search-button">Buscar</button>
+    </div>
+    <button id="theme-toggle">Modo Escuro</button>
+  </div>
+  
+  <h1 id="user-title">Repositórios de um usuário</h1>
+  
+  <div id="repos-container">
+    <p style="text-align: center;">Digite um nome de usuário e clique em "Buscar" para listar os repositórios.</p>
+  </div>
+
+  <div class="pagination-container" style="display: none;">
+    <button id="prev-button">Anterior</button>
+    <span id="pagination-info"></span>
+    <button id="next-button">Próximo</button>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="./theme.js"></script>
+  <script src="./api_axios.js"></script>
+</body>
+</html>
